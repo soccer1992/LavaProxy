@@ -81,7 +81,7 @@ public class Config {
         logCommands = logging.getBoolean("commands", defaultConfig.logCommands);
         logErrors = logging.getBoolean("errors", defaultConfig.logErrors);
         logPings = logging.getBoolean("pings", defaultConfig.logPings);
-        trys = toml.getList("tries", List.of(defaultConfig.trys)).toArray(new String[0]);
+        trys = toml.getList(prefix + "tries", List.of(defaultConfig.trys)).toArray(new String[0]);
         forwardType = serverSettings.getString("forward-mode", defaultConfig.forwardType).toLowerCase();
         forwardKey = serverSettings.getString("forward-key", defaultConfig.forwardKey);
         enableBungeeCord = serverSettings.getBoolean("bungeecord-channel", defaultConfig.enableBungeeCord); // configs from before this option have no key

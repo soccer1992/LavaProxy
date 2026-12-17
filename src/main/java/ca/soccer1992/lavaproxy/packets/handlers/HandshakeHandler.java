@@ -70,7 +70,9 @@ public class HandshakeHandler extends Handler{
             }
 
         }
-        c.conConfig = Main.mainConfig.forcedHosts.getOrDefault(packet.host, c.conConfig);
+        String host = packet.host.split("\0")[0].toLowerCase(java.util.Locale.ROOT);
+        if (host.endsWith(".")) host = host.substring(0, host.length() - 1);
+        c.conConfig = Main.mainConfig.forcedHosts.getOrDefault(host, c.conConfig);
         c.tryIter = Arrays.stream(c.conConfig.trys).iterator();
         c.connectAddr = new InetSocketAddress(packet.host, packet.port);
         if (packet.proto == null) packet.proto = MinecraftVersions.UNSUPPORTED;
