@@ -1,3 +1,5 @@
+# haproxy-protocol cannot be set inside of a forced host, due to it being too late in the connection to check, also including optional-haproxy
+# so is forced-hosts, for obvious reasons.
 tries = ["lobby"]
 
 [servers]
@@ -19,6 +21,11 @@ permissions = [
     "lavaproxy.command.server"
 ]
 bungeecord-channel = true # allows bungeecord messaging
+[forced-hosts]
+# forced hosts, defined as name = "domain/subdomain"
+# forced hosts allow you to change almost any proxy setting, using forced-host.name.setting
+# such as
+test = "testing.example.com" # change this
 [advanced] # only change these if you know what you are doing
 public-key-size = 1024
 session-servers = ["https://sessionserver.mojang.com/session/minecraft/hasJoined"] # all sessionservers must be written with full path, if you get only a domain, just add /session/minecraft/hasJoined, sessionservers are tested from the order you input them.

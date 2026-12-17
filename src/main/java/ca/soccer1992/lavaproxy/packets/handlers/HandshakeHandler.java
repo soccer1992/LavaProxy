@@ -17,6 +17,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
 import java.net.InetSocketAddress;
+import java.util.Arrays;
 import java.util.UUID;
 
 public class HandshakeHandler extends Handler{
@@ -28,7 +29,7 @@ public class HandshakeHandler extends Handler{
             return false;
         }
         if (packet.host.contains("\0")){
-            if (Main.incomingForwardType.startsWith("bungee")){
+            if (c.conConfig.incomingForwardType.startsWith("bungee")){
                 String[] decoded = packet.host.split("\0");
                 if (decoded.length >= 3){
                     packet.setHost(decoded[0]);
@@ -49,8 +50,8 @@ public class HandshakeHandler extends Handler{
                                     String name = object.get("name").getAsString();
                                     String value = object.get("value").getAsString();
                                     String sig = object.has("signature") ? object.get("signature").getAsString() : "";
-                                    if (name.equals("bungeeguard-token") && Main.incomingForwardType.equals("bungeeguard")){
-                                        if (!Main.incomingForwardKey.equals(value)){
+                                    if (name.equals("bungeeguard-token") && c.conConfig.incomingForwardType.equals("bungeeguard")){
+                                        if (!c.conConfig.incomingForwardKey.equals(value)){
                                             c.close();
                                             return true; // INVALID KEY!
                                         }
@@ -69,6 +70,8 @@ public class HandshakeHandler extends Handler{
             }
 
         }
+        c.conConfig = Main.mainConfig.forcedHosts.getOrDefault(packet.host, c.conConfig);
+        c.tryIter = Arrays.stream(c.conConfig.trys).iterator();
         c.connectAddr = new InetSocketAddress(packet.host, packet.port);
         if (packet.proto == null) packet.proto = MinecraftVersions.UNSUPPORTED;
         c.setProtocol(packet.proto);

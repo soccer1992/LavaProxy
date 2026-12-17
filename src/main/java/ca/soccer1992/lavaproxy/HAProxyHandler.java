@@ -20,7 +20,7 @@ public class HAProxyHandler extends ByteToMessageDecoder {
         }
 
         if (result.state() == ProtocolDetectionState.INVALID) {
-            if (!Main.haProxyOptional) {
+            if (!Main.mainConfig.haProxyOptional) {
                 ctx.close(); // HAProxy required
                 return;
             }
@@ -43,7 +43,7 @@ public class HAProxyHandler extends ByteToMessageDecoder {
 
             @Override
             public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) {
-                cause.printStackTrace();
+                //cause.printStackTrace();
                 ctx.close();
             }
         });
@@ -53,7 +53,7 @@ public class HAProxyHandler extends ByteToMessageDecoder {
 
     @Override
     public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) {
-        cause.printStackTrace();
+        //cause.printStackTrace();
         ctx.close();
     }
 }

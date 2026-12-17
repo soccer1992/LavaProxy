@@ -38,7 +38,7 @@ public class NettyServer {
 
                             ch.pipeline().addLast(new ServerHandler());
                             //ha proxy
-                            if (Main.haProxy){
+                            if (Main.mainConfig.haProxy){
                                 ch.pipeline().addFirst(new HAProxyHandler());
                             }
                         }

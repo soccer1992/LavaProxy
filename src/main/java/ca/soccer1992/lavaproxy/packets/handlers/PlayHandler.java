@@ -17,7 +17,6 @@ import ca.soccer1992.lavaproxy.packets.server.play.SignedCommand;
 import ca.soccer1992.lavaproxy.packets.server.play.UnsignedChat;
 import ca.soccer1992.lavaproxy.packets.server.play.UnsignedCommand;
 import ca.soccer1992.lavaproxy.types.Identifier;
-import io.netty.channel.ChannelFuture;
 import io.netty.channel.ChannelFutureListener;
 
 import java.util.Arrays;
@@ -31,8 +30,8 @@ public class PlayHandler extends Handler{
 
         if (modifyBackendConnection) c.backendConnection.setReader(new PlayReader());
         if (modifyBackendConnection) c.backendConnection.setHandler(new ca.soccer1992.lavaproxy.packets.handlers.client.PlayHandler());
-        c.tryIter = Arrays.stream(Main.trys).iterator();
-        if (Main.trys[0].equals(c.connectedServer.name)) c.tryIter.next();
+        c.tryIter = Arrays.stream(c.conConfig.trys).iterator();
+        if (c.conConfig.trys[0].equals(c.connectedServer.name)) c.tryIter.next();
         //c.disconnect(ComponentUtils.parser.deserialize("<rainbow>Connected to " + c.connectedServer + "</rainbow>"), false);
     }
     public boolean handle(Packet p, Connection c){

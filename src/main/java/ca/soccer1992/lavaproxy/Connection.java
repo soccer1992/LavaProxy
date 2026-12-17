@@ -55,7 +55,9 @@ public class Connection {
     public boolean _waitingForClientInfo = false;
     public boolean isRetrying = false;
     public Component _recentDisconnectMessage = Component.empty();
-    public Iterator<String> tryIter = Arrays.stream(Main.trys).iterator();
+    public Config conConfig = Main.mainConfig;
+
+    public Iterator<String> tryIter = Arrays.stream(conConfig.trys).iterator();
     public Map<String, String> selfTranslations = Main.translations;
     public byte[] sharedSecret;
     public byte[] verifyToken;
@@ -183,7 +185,7 @@ public class Connection {
     }
     public void connect(String server){
         if (isClosed) return;
-        ServerDefinition serverInfo = Main.servers.get(server);
+        ServerDefinition serverInfo = conConfig.servers.get(server);
         // if we are in PLAY state, send a reconfiguration if the protocol is 1.20.2+
         if (conType == ConnectionTypes.PLAY && protocol.isGreaterEquals(MinecraftVersions.MINECRAFT_1_20_2)){
             waitingServer = serverInfo;
@@ -309,7 +311,7 @@ public class Connection {
         disconnect(Component.text("Disconnected"), false);
     }
     public void disconnect(Component reason, boolean isError){
-        _disconnect(reason,      isError && (!Main.logErrors));
+        _disconnect(reason,      isError && (!conConfig.logErrors));
     }
     public void noLogDisconnect(Component reason){
 

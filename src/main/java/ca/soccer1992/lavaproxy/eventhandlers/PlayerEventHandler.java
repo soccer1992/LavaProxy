@@ -77,7 +77,7 @@ public class PlayerEventHandler extends Handler {
                             ArrayList<Player> players = server.equals("ALL")
                                     ? new ArrayList<>(Main.players.values())
                                     : getPlayersOnServer(server.toLowerCase());
-                            if (players.isEmpty() && !Main.servers.containsKey(server.toLowerCase())) break;
+                            if (players.isEmpty() && !target.con.conConfig.servers.containsKey(server.toLowerCase())) break;
                             ByteArrayOutputStream messageBytes = new ByteArrayOutputStream();
                             DataOutputStream dos = new DataOutputStream(messageBytes);
                             dos.writeUTF(msgType);
@@ -91,7 +91,7 @@ public class PlayerEventHandler extends Handler {
                             ArrayList<Player> players = server.equals("ALL")
                                     ? new ArrayList<>(Main.players.values())
                                     : getPlayersOnServer(server.toLowerCase());
-                            if (players.isEmpty() && !Main.servers.containsKey(server.toLowerCase())) break;
+                            if (players.isEmpty() && !target.con.conConfig.servers.containsKey(server.toLowerCase())) break;
                             ByteArrayOutputStream messageBytes = new ByteArrayOutputStream();
                             DataOutputStream dos = new DataOutputStream(messageBytes);
                             dos.writeUTF(msgType);
@@ -106,7 +106,7 @@ public class PlayerEventHandler extends Handler {
                             ByteArrayOutputStream messageBytes = new ByteArrayOutputStream();
                             DataOutputStream dos = new DataOutputStream(messageBytes);
                             dos.writeUTF(msgType);
-                            dos.writeUTF(String.join(", ", Main.servers.keySet()));
+                            dos.writeUTF(String.join(", ", target.con.conConfig.servers.keySet()));
                             plr.sendPluginMessage(message.channel, messageBytes.toByteArray());
                             break;
                         }
@@ -184,7 +184,7 @@ public class PlayerEventHandler extends Handler {
                             if (serverName.equals("ALL") || serverName.equals("ONLINE")) {
                                 // the sender's own server is skipped
                                 String current = target.con.connectedServer != null ? target.con.connectedServer.name : null;
-                                for (String s : Main.servers.keySet()) {
+                                for (String s : target.con.conConfig.servers.keySet()) {
                                     if (s.equals(current)) continue;
                                     ArrayList<Player> ps = getPlayersOnServer(s);
                                     if (!ps.isEmpty() && ps.getFirst().con.backendConnection != null)
@@ -199,8 +199,8 @@ public class PlayerEventHandler extends Handler {
                         }
                         case "ServerIP":{
                             String serverName = readUTF(data);
-                            if (!Main.servers.containsKey(serverName.toLowerCase())) break;
-                            ServerDefinition serv = Main.servers.get(serverName.toLowerCase());
+                            if (!target.con.conConfig.servers.containsKey(serverName.toLowerCase())) break;
+                            ServerDefinition serv = target.con.conConfig.servers.get(serverName.toLowerCase());
                             ByteArrayOutputStream messageBytes = new ByteArrayOutputStream();
                             DataOutputStream dos = new DataOutputStream(messageBytes);
                             dos.writeUTF(msgType);

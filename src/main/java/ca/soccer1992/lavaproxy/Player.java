@@ -45,12 +45,12 @@ public class Player implements CommandSender {
             sendMessage(parser.deserialize(con.fillPlaceholders("connect.alreadyConnected", "", brand)), false);
             return;
         }
-        if (!Main.servers.containsKey(server.toLowerCase())){
+        if (!con.conConfig.servers.containsKey(server.toLowerCase())){
             sendMessage(parser.deserialize(con.fillPlaceholders("connect.notExist", "", brand)), false);
             return;
         }
 
-        con.waitingServer = Main.servers.get(server.toLowerCase());
+        con.waitingServer = con.conConfig.servers.get(server.toLowerCase());
         Connection backend = con.backendConnection;
 
         con.nChannel.writeAndFlush(Unpooled.EMPTY_BUFFER).addListener(a -> {
@@ -93,7 +93,7 @@ public class Player implements CommandSender {
         return permissions.getOrDefault("*",false);
     }
     public boolean executeCommand(String command){
-        if (Main.logCommands) System.out.println(con.fillPlaceholders("log.command", "", brand, "", 0, "", con.connectedServer.name, "/" + command));
+        if (con.conConfig.logCommands) System.out.println(con.fillPlaceholders("log.command", "", brand, "", 0, "", con.connectedServer.name, "/" + command));
 
         String rootCmd = command.split(" ")[0];
         if (Main.getCommand(rootCmd) == null) {

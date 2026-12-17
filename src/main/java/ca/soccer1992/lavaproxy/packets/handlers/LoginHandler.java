@@ -60,7 +60,7 @@ public class LoginHandler extends Handler{
 
         return client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
                 .exceptionally(ex -> {
-                    ex.printStackTrace();
+                    //ex.printStackTrace();
                     return null;
                 })
                 .thenApply(response -> {
@@ -118,7 +118,7 @@ public class LoginHandler extends Handler{
         // Compression goes on after encryption, right before login success, like vanilla does.
         // Velocity can't turn encryption on once compression is on, so the other order breaks
         // LavaProxy behind a Velocity that answers its encryption request.
-        if (Main.compressionThreshold>=0) c.sendCompression(Main.compressionThreshold);
+        if (c.conConfig.compressionThreshold>=0) c.sendCompression(c.conConfig.compressionThreshold);
         c.writePacket(success);
         if (c.protocol.getProtocol()< MinecraftVersions.MINECRAFT_1_20_2.getProtocol()){
             // instantly change it xd
@@ -143,13 +143,13 @@ public class LoginHandler extends Handler{
                 c.noLogDisconnect("\"Invalid player name\"");
                 return true;
             }
-            if (!c.receivedForwarding || Main.incomingForwardType.startsWith("bungee")) {
+            if (!c.receivedForwarding || c.conConfig.incomingForwardType.startsWith("bungee")) {
                c.plr.setName(packet.playerName);
                if (!c.receivedForwarding) c.plr.setUUID(packet.uuid);
             }
 
             System.out.println(c.fillPlaceholders("log.connect", "", ""));
-            if (Main.onlineMode){
+            if (c.conConfig.onlineMode){
                 EncryptionRequest encryptionRequest = new EncryptionRequest();
                 encryptionRequest.setAuthenticate(true);
                 encryptionRequest.setServerID("");
@@ -161,7 +161,7 @@ public class LoginHandler extends Handler{
                 c.writePacket(encryptionRequest);
                 return true;
             }
-            if (Main.incomingForwardType.equals("velocity")){
+            if (c.conConfig.incomingForwardType.equals("velocity")){
                 PluginRequest req = new PluginRequest();
                 req.setChannel("velocity:player_info");
                 velocityMessage = new Random().nextInt(1, 5000000);
@@ -196,7 +196,7 @@ public class LoginHandler extends Handler{
                 throw new UnsupportedOperationException("LoginAck somehow sent on <1.20.2? Please report this!");
             }
             //new ServerConnection().connect(c, HandshakeIntent.LOGIN, "127.0.0.1",25565);
-            if (!c.receivedForwarding && !Main.incomingForwardOptional && !Main.incomingForwardType.equals("none")){
+            if (!c.receivedForwarding && !c.conConfig.incomingForwardOptional && !c.conConfig.incomingForwardType.equals("none")){
                 c.disconnect("No forwarding received.", true);
                 return true;
             }
@@ -218,7 +218,7 @@ public class LoginHandler extends Handler{
                 buf.readBytes(signed);
                 buf.resetReaderIndex();
                 try {
-                    byte[] hmac = EncryptionUtils.SHA256HMac(signed, Main.incomingForwardKey);
+                    byte[] hmac = EncryptionUtils.SHA256HMac(signed, c.conConfig.incomingForwardKey);
                     if (!MessageDigest.isEqual(hmac, sig)){
                         // they aren't good, YEET IT OUT OF EXISTANCE.
                         c.close();
@@ -262,7 +262,7 @@ public class LoginHandler extends Handler{
                 byte[] hash = digest.digest();
                 c.nChannel.pipeline().addFirst("decrypt", new EncryptionDecoder(c.sharedSecret));
                 c.nChannel.pipeline().addFirst("encrypt", new EncryptionEncoder(c.sharedSecret));
-                checkHasJoined(c.plr.name, twosComplementHexdigest(hash), Arrays.stream(Main.sessionServers).iterator()).thenAcceptAsync(profile -> {
+                checkHasJoined(c.plr.name, twosComplementHexdigest(hash), Arrays.stream(c.conConfig.sessionServers).iterator()).thenAcceptAsync(profile -> {
                     if (profile == null) {c.close();
                         return;
                     }

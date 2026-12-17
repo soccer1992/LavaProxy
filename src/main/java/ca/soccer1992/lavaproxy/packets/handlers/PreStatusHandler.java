@@ -33,10 +33,10 @@ public class PreStatusHandler extends Handler{
             players.putInt("max", Main.CON_AMOUNT);
             players.putInt("online", Main.players.size());
             info.put("players", players.build());
-            info.putString("favicon", Main.serverIcon);
+            info.putString("favicon", c.conConfig.serverIcon);
             CompoundBinaryTag.Builder desc = CompoundBinaryTag.builder();
             if (c.protocol != MinecraftVersions.UNSUPPORTED) {
-                Component comp = ComponentUtils.parser.deserialize(c.fillPlaceholders(Main.motd, "", ""));
+                Component comp = ComponentUtils.parser.deserialize(c.fillPlaceholders(c.conConfig.motd, "", ""));
                 BinaryTag tag = ComponentUtils.nbt(comp, c.protocol);
                 if (tag instanceof StringBinaryTag t){
                     desc = desc.put("text",t);
@@ -55,7 +55,7 @@ public class PreStatusHandler extends Handler{
             } catch (Exception e) {
                 c.close();
             }
-            if (Main.logPings) System.out.println(c.fillPlaceholders("log.ping", "", ""));
+            if (c.conConfig.logPings) System.out.println(c.fillPlaceholders("log.ping", "", ""));
             c.conType = ConnectionTypes.STATUS;
             c.setReader(new StatusReader());
             c.setHandler(new StatusHandler());

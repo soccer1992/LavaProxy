@@ -1,7 +1,6 @@
 package ca.soccer1992.lavaproxy.packets.handlers.client;
 
 import ca.soccer1992.lavaproxy.Connection;
-import ca.soccer1992.lavaproxy.Main;
 import ca.soccer1992.lavaproxy.MinecraftVersions;
 import ca.soccer1992.lavaproxy.packets.ConnectionTypes;
 import ca.soccer1992.lavaproxy.packets.Packet;
@@ -69,8 +68,8 @@ public class LoginHandler extends Handler {
                 c.setReader(new PlayReader());
                 c.setHandler(new PlayHandler());
                 //return true;
-                c.backendConnection.tryIter = Arrays.stream(Main.trys).iterator();
-                if (Main.trys[0].equals(c.backendConnection.connectedServer.name)) c.backendConnection.tryIter.next();
+                c.backendConnection.tryIter = Arrays.stream(c.conConfig.trys).iterator();
+                if (c.conConfig.trys[0].equals(c.backendConnection.connectedServer.name)) c.backendConnection.tryIter.next();
                 c.backendConnection._recentDisconnectMessage = Component.empty();
             }
 

@@ -18,7 +18,6 @@ import java.util.concurrent.CompletableFuture;
 
 public class ServerConnection {
     public CompletableFuture<Connection> connect(Connection con, HandshakeIntent intent, ServerDefinition server) {
-
         EventLoopGroup group = Main.nettyGroup;
         final CompletableFuture<Connection> throughConnection = new CompletableFuture<>();
         try {

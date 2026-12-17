@@ -50,8 +50,8 @@ public class PlayHandler extends Handler {
             for (String permission : c.backendConnection.connectedServer.defaultPermissions){
                 c.backendConnection.plr.permissions.put(permission, true);
             }
-            c.backendConnection.tryIter = Arrays.stream(Main.trys).iterator();
-            if (Main.trys[0].equals(c.backendConnection.connectedServer.name)) c.backendConnection.tryIter.next();
+            c.backendConnection.tryIter = Arrays.stream(c.conConfig.trys).iterator();
+            if (c.conConfig.trys[0].equals(c.backendConnection.connectedServer.name)) c.backendConnection.tryIter.next();
             //c.backendConnection.plr.sendMessage(Component.text("if you see this, it worked."),false);
 
             //c._dimInfo = c._dimensionCodec.getCompoundTag(packet.dimension);

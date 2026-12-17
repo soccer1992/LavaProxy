@@ -1,7 +1,6 @@
 package ca.soccer1992.lavaproxy.commands;
 
 import ca.soccer1992.lavaproxy.CommandSender;
-import ca.soccer1992.lavaproxy.Main;
 import ca.soccer1992.lavaproxy.Player;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -36,7 +35,7 @@ public final class ServerCommand implements Command {
       return 1;
     }
     plr.sendMessage(parser.deserialize(plr.con.fillPlaceholders("command.server.default_msg", "", plr.brand)), false);
-    if (Main.servers.size() > 50){
+    if (plr.con.conConfig.servers.size() > 50){
       plr.sendMessage(parser.deserialize(plr.con.fillPlaceholders("command.server.too_many", "", plr.brand)), false);
       return 1;
     }
@@ -46,7 +45,7 @@ public final class ServerCommand implements Command {
     String commandName = rootNode.getRange().get(ctx.getInput());
     Component serverList = Component.empty();
     int idx=0;
-    for (String i : Main.servers.keySet()){
+    for (String i : plr.con.conConfig.servers.keySet()){
       Component serverText =
               Component.text(i);
       if (i.equalsIgnoreCase(plr.con.connectedServer.name)){
@@ -66,7 +65,7 @@ public final class ServerCommand implements Command {
       serverList = serverList.append(
               serverText
       );
-      if (idx < Main.servers.size()-1){
+      if (idx < plr.con.conConfig.servers.size()-1){
         serverList = serverList.append(Component.text(", "));
       }
       idx++;

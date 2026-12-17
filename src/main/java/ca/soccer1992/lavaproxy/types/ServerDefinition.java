@@ -14,9 +14,9 @@ public class ServerDefinition {
     this.host = host;
     this.port = port;
     this.name = name;
-    this.forwardType = Main.forwardType;
-    this.forwardKey = Main.forwardKey;
-    this.defaultPermissions = Main.defaultPermissions;
-    this.bungeecordChannel = Main.enableBungeeCord;
+    this.forwardType = Main.mainConfig.forwardType;
+    this.forwardKey = Main.mainConfig.forwardKey;
+    this.defaultPermissions = Main.mainConfig.defaultPermissions;
+    this.bungeecordChannel = Main.mainConfig.enableBungeeCord;
   }
 }
